@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pemeriksaan Peralatan Stasiun Oli Kiln / 稀油站设备检查记录</title>
+    <title>Pemeriksaan Stasiun Oli Kiln / 稀油站设备检查记录</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,20 +15,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* Animasi Teks Berjalan (Running Text) */
-@keyframes marquee-scroll {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-}
-.animate-marquee {
-    display: inline-block;
-    white-space: nowrap;
-    animation: marquee-scroll 25s linear infinite;
-}
-/* Otomatis berhenti saat kursor diarahkan / disentuh di layar HP */
-.marquee-wrapper:hover .animate-marquee {
-    animation-play-state: paused;
-}
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
         .table-container::-webkit-scrollbar { height: 8px; width: 8px; }
         .table-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
@@ -38,12 +24,26 @@
         /* Custom Radio Button styling for check/cross */
         .radio-normal:checked + label { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
         .radio-abnormal:checked + label { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+        /* Animasi Teks Berjalan (Running Text) */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee-scroll 18s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
     <!-- Header -->
-    <header class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+    <header class="bg-blue-800 text-white shadow-lg sticky top-0 z-50 border-b border-blue-700">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="flex items-center space-x-3">
                 <img src="1000709605.png" alt="Logo SMI" id="secret-trigger" class="h-12 w-auto bg-white rounded p-1 object-contain cursor-default select-none">
@@ -59,6 +59,32 @@
     </header>
 
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+        
+        <!-- Papan Pengumuman Teks Berjalan / Running Text Notice Board -->
+        <div id="notice-board" class="mb-6 bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-xl shadow-sm flex items-center justify-between gap-3 overflow-hidden">
+            <div class="flex items-center gap-2.5 flex-shrink-0 z-10 bg-amber-50 pr-2">
+                <svg class="w-5 h-5 text-amber-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.987 3.987 0 01-1.564-.317z"></path>
+                </svg>
+                <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">Info / 公告:</span>
+            </div>
+            
+            <div class="marquee-wrapper flex-grow overflow-hidden relative flex items-center">
+                <p id="notice-text" class="animate-marquee text-xs font-medium text-amber-800 cursor-pointer" onclick="window.editRunningText()" title="Klik untuk edit (Khusus Admin)">
+                    Selamat bertugas. Periksa kebocoran oli, level oli, tekanan air/oli, serta suhu & suara gear box secara teliti. / 祝工作顺利，请认真检查稀油站各项参数。
+                </p>
+            </div>
+
+            <div class="flex items-center gap-1 flex-shrink-0 z-10 bg-amber-50">
+                <button onclick="window.editRunningText()" class="text-amber-600 hover:text-amber-800 p-1 text-xs font-semibold rounded hover:bg-amber-100 transition-colors" title="Edit Pengumuman">
+                    ✏️ Edit
+                </button>
+                <button onclick="document.getElementById('notice-board').style.display='none'" class="text-amber-500 hover:text-amber-700 text-xs font-bold px-1.5 py-1" title="Tutup">
+                    ✕
+                </button>
+            </div>
+        </div>
+
         <!-- Status Waktu Banner -->
         <div id="time-banner" class="mb-6 rounded-xl shadow-sm border p-4 flex items-center transition-colors duration-300 bg-white border-slate-200">
             <div id="time-icon" class="mr-3 flex-shrink-0">
@@ -89,7 +115,7 @@
                         </div>
                     </div>
 
-                    <div class="p-5 border-b border-slate-100 bg-slate-50/50">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50">
                         <h2 class="text-lg font-bold text-slate-800 flex items-center">
                             <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                             Input Ceklis / 填写检查表
@@ -112,13 +138,13 @@
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Tim / 班组 *</label>
                                 <select id="shift" required class="w-full text-sm px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all">
                                     <option value="">-- Pilih --</option>
-                                    <option value="Shift A甲">Shift A甲</option>
-                                    <option value="Shift B乙">Shift B乙</option>
-                                    <option value="Shift C丙">Shift C丙</option>
+                                    <option value="Shift A">Shift A</option>
+                                    <option value="Shift B">Shift B</option>
+                                    <option value="Shift C">Shift C</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Petugas / 人员 *</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Inspektur / 巡检人 *</label>
                                 <input type="text" id="petugas" required class="w-full text-sm px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Nama">
                             </div>
                         </div>
@@ -130,14 +156,14 @@
                             </div>
                         </div>
 
-                        <!-- BAGIAN UPLOAD FOTO (IMGBB) -->
-                        <div class="bg-blue-50/50 p-3 rounded-lg border border-blue-100">
+                        <!-- BAGIAN UPLOAD FOTO (GOOGLE DRIVE + BACKUP OTOMATIS) -->
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
                             <label class="block text-xs font-bold text-blue-800 mb-2 flex items-center gap-1">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                 Bukti Foto Langsung / 现场照片 *
                             </label>
                             <input type="file" id="foto-bukti" accept="image/*" capture="environment" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
-                            <p class="text-[10px] text-blue-600 mt-2 font-medium">Harus foto langsung menggunakan kamera (tidak bisa dari galeri). / 必须使用相机直接拍摄设备照片作为凭证。</p>
+                            <p class="text-[10px] text-blue-700 mt-2 font-medium">Harus foto langsung menggunakan kamera (tidak bisa dari galeri). / 必须使用相机直接拍摄设备照片作为凭证。</p>
                         </div>
 
                         <div>
@@ -145,7 +171,7 @@
                             <textarea id="keterangan" rows="2" class="w-full text-sm px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-none" placeholder="Isi jika ada temuan abnormal / 如有异常请填写..."></textarea>
                         </div>
 
-                        <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition-colors flex justify-center items-center gap-2">
+                        <button type="submit" id="submit-btn" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition-colors flex justify-center items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
                             <span>Simpan / 保存记录</span>
                         </button>
@@ -156,17 +182,17 @@
             <!-- TABLE SECTION -->
             <div class="lg:col-span-8">
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-full overflow-hidden">
-                    <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="p-5 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
                             <h2 class="text-lg font-bold text-slate-800 flex items-center">
-                                <svg class="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                 Rekap Data / 汇总记录
                             </h2>
                             <p class="text-xs text-slate-500 mt-1">Pilih tanggal untuk melihat arsip / 选择日期查看历史数据</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                             <!-- INPUT DATE PICKER LANGSUNG DI TABEL -->
-                            <input type="date" id="table-date-picker" class="text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-colors text-slate-700 bg-white font-medium cursor-pointer shadow-sm">
+                            <input type="date" id="table-date-picker" class="text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-colors text-slate-700 bg-white font-medium cursor-pointer shadow-sm">
                             
                             <button id="export-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2 px-4 rounded-lg shadow transition-colors flex items-center gap-2 flex-shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
@@ -175,24 +201,24 @@
                         </div>
                     </div>
 
-                    <div class="flex-grow p-0 relative min-h-[400px]">
+                    <div class="flex-grow p-0 relative min-h-[450px]">
                         <div class="table-container overflow-x-auto overflow-y-auto h-full absolute inset-0">
                             <table class="w-full text-left border-collapse whitespace-nowrap min-w-[850px]">
-                                <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 shadow-sm">
+                                <thead class="bg-slate-100 sticky top-0 z-10 border-b border-slate-200 shadow-sm">
                                     <tr>
-                                        <th class="py-3 px-4 text-xs font-bold text-slate-600 uppercase w-20">Waktu<br><span class="text-[10px] text-slate-500">时间</span></th>
-                                        <th class="py-3 px-4 text-xs font-bold text-slate-600 uppercase w-32">Info Pelapor<br><span class="text-[10px] text-slate-500">报告信息</span></th>
-                                        <th class="py-3 px-4 text-xs font-bold text-slate-600 uppercase">Status Parameter<br><span class="text-[10px] text-slate-500">参数状态</span></th>
-                                        <th class="py-3 px-4 text-xs font-bold text-slate-600 uppercase w-24">Foto<br><span class="text-[10px] text-slate-500">照片</span></th>
-                                        <th class="py-3 px-4 text-xs font-bold text-slate-600 uppercase">Keterangan<br><span class="text-[10px] text-slate-500">备注</span></th>
+                                        <th class="py-3 px-4 text-xs font-bold text-slate-700 uppercase w-20">Waktu<br><span class="text-[10px] text-slate-500">时间</span></th>
+                                        <th class="py-3 px-4 text-xs font-bold text-slate-700 uppercase w-32">Info Inspektur<br><span class="text-[10px] text-slate-500">巡检人信息</span></th>
+                                        <th class="py-3 px-4 text-xs font-bold text-slate-700 uppercase">Status Parameter<br><span class="text-[10px] text-slate-500">参数状态</span></th>
+                                        <th class="py-3 px-4 text-xs font-bold text-slate-700 uppercase w-24">Foto<br><span class="text-[10px] text-slate-500">照片</span></th>
+                                        <th class="py-3 px-4 text-xs font-bold text-slate-700 uppercase">Keterangan<br><span class="text-[10px] text-slate-500">备注</span></th>
                                         <!-- KOLOM AKSI (DISAMBUNYIKAN SECARA DEFAULT, MUNCUL SAAT ADMIN MODE) -->
-                                        <th id="col-aksi-header" class="hidden py-3 px-4 text-xs font-bold text-indigo-600 uppercase w-32 text-center">Aksi<br><span class="text-[10px] text-indigo-500">操作</span></th>
+                                        <th id="col-aksi-header" class="hidden py-3 px-4 text-xs font-bold text-slate-800 uppercase w-32 text-center">Aksi<br><span class="text-[10px] text-slate-500">操作</span></th>
                                     </tr>
                                 </thead>
                                 <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
                                     <tr>
                                         <td colspan="6" class="py-12 text-center text-slate-400">
-                                            <svg class="animate-spin h-8 w-8 mx-auto mb-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                            <svg class="animate-spin h-8 w-8 mx-auto mb-3 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                                             Memuat data / 加载数据中...
                                         </td>
                                     </tr>
@@ -210,12 +236,15 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ==========================================
-        // API KEY IMGBB 
+        // URL GOOGLE APPS SCRIPT (PENGGANTI IMGBB)
         // ==========================================
-        const IMGBB_API_KEY = "1cf0e124a2fddb7f011791dd1fe9b1a6"; 
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHwvimSYNwAqNeOjI_sAxaq2ClZf4BmTDqPajmMSFzyXIhpmycRrtlbFKc_KQVQlV2/exec";
+        const COLLECTION_NAME = "inspeksi_oli_kiln";
+        const NOTICE_DOC_ID = "running_text_oli";
+        const FILE_PREFIX = "Stasiun_Oli";
 
         // Global Environment Variables
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'oli-kiln-app';
@@ -230,33 +259,26 @@
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
         const initialToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-        // Inisialisasi Firebase (Hanya Auth & Firestore)
+        // Inisialisasi Firebase
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
         // Konfigurasi Parameter Bilingual
-        const PARAMETERS = [
-            { id: 'bocor_oli', label: 'Kebocoran/Luapan Oli (泄漏/油溢出)' },
-            { id: 'level_oli', label: 'Level Oli (油位)' },
-            { id: 'tekanan_air', label: 'Tekanan Aliran Air (水流压力)' },
-            { id: 'tekanan_oli', label: 'Tekanan Aliran Oli (油流压力)' },
-            { id: 'suhu_gear', label: 'Suhu Gear Box (减速机稀油站温度)' },
-            { id: 'suara_gear', label: 'Suara Gear Box (减速机稀油站声音)' },
-            { id: 'genangan_air', label: 'Genangan Air (积水)' },
-            { id: 'kebersihan', label: 'Kebersihan Peralatan (设备清洁)' }
-        ];
+        const PARAMETERS = [{"id": "kebocoran_oli", "label": "Kebocoran/Luapan Oli (泄漏/油溢出)"}, {"id": "level_oli", "label": "Level Oli (油位)"}, {"id": "tekanan_air", "label": "Tekanan Aliran Air (水流压力)"}, {"id": "tekanan_oli", "label": "Tekanan Aliran Oli (油流压力)"}, {"id": "suhu_gearbox", "label": "Suhu Gear Box (减速机稀油站温度)"}, {"id": "suara_gearbox", "label": "Suara Gear Box (减速机稀油站声音)"}, {"id": "genangan_air", "label": "Genangan Air (积水)"}, {"id": "kebersihan", "label": "Kebersihan Peralatan (设备清洁)"}];
 
         // Rentang Waktu Pemeriksaan (HH:MM format)
         const SCHEDULE_WINDOWS = [
-            { start: '08:00', end: '09:00' }, { start: '14:00', end: '15:00' }, 
-            { start: '16:00', end: '17:00' }, { start: '22:00', end: '23:00' },
-            { start: '00:00', end: '01:00' }, { start: '06:00', end: '07:00' }
+            { start: '08:00', end: '09:00' }, { start: '11:00', end: '12:00' },
+            { start: '14:00', end: '15:00' }, { start: '16:00', end: '17:00' },
+            { start: '19:00', end: '20:00' }, { start: '22:00', end: '23:00' },
+            { start: '00:00', end: '01:00' }, { start: '03:00', end: '04:00' },
+            { start: '06:00', end: '07:00' }
         ];
 
         let currentUser = null;
-        let allRecordsData = []; // Simpan semua data dari database
-        let filteredData = []; // Data yang sedang ditampilkan di tabel
+        let allRecordsData = []; 
+        let filteredData = []; 
         let isWindowOpen = false;
         let isAdminUnlocked = false; 
 
@@ -284,7 +306,6 @@
         const dd = String(today.getDate()).padStart(2, '0');
         datePicker.value = `${yyyy}-${mm}-${dd}`;
 
-        // Event Listener untuk memfilter data setiap kali tanggal diubah
         datePicker.addEventListener('change', () => {
             filterDataByDate(datePicker.value);
         });
@@ -308,8 +329,8 @@
         async function promptAdminPassword() {
             if (isAdminUnlocked) {
                 isAdminUnlocked = false;
-                colAksiHeader.classList.add('hidden'); // Sembunyikan kolom aksi
-                renderTable(); // Re-render tabel tanpa tombol aksi
+                colAksiHeader.classList.add('hidden');
+                renderTable();
                 Swal.fire({ title: 'Admin Mode Nonaktif', text: 'Form kembali mengikuti jadwal normal.', icon: 'info', timer: 2000, showConfirmButton: false });
                 checkTime();
                 return;
@@ -320,14 +341,15 @@
                 input: 'password',
                 inputPlaceholder: 'Masukkan password admin',
                 showCancelButton: true,
+                confirmButtonColor: '#1d4ed8',
                 confirmButtonText: 'Buka Akses',
                 cancelButtonText: 'Batal'
             });
 
             if (password === 'admin123') {
                 isAdminUnlocked = true;
-                colAksiHeader.classList.remove('hidden'); // Munculkan kolom aksi
-                renderTable(); // Re-render tabel dengan tombol aksi
+                colAksiHeader.classList.remove('hidden');
+                renderTable();
                 Swal.fire({ title: 'Akses Dibuka!', text: 'Form dibuka paksa & fitur edit/hapus diaktifkan.', icon: 'success', timer: 2000, showConfirmButton: false });
                 checkTime();
             } else if (password) {
@@ -337,7 +359,7 @@
 
         function renderParameters() {
             parametersContainer.innerHTML = PARAMETERS.map(param => `
-                <div class="flex flex-col xl:flex-row xl:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-100 shadow-sm hover:border-blue-200 transition-colors gap-2">
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm hover:border-slate-400 transition-colors gap-2">
                     <span class="text-xs font-medium text-slate-700 leading-tight">
                         ${param.label.split(' (')[0]} <br class="hidden xl:block"><span class="text-slate-500 font-normal">(${param.label.split('(')[1]}</span>
                     </span>
@@ -385,7 +407,7 @@
             }
 
             if (!open && !nextWindow) {
-                nextWindow = SCHEDULE_WINDOWS[0]; // Besok
+                nextWindow = SCHEDULE_WINDOWS[0]; 
             }
 
             isWindowOpen = open;
@@ -400,18 +422,18 @@
                 submitBtn.disabled = false;
                 
                 if (isAdminUnlocked) {
-                    timeBanner.className = "mb-6 rounded-xl shadow-sm border p-4 flex items-center transition-colors duration-300 bg-purple-50 border-purple-200";
-                    timeIcon.innerHTML = `<svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.092 2.019-.27 3.003m-4.5 5.093c-.4.075-.811.127-1.23.153a1 1 0 01-1.066-.991V14M16 11V7a4 4 0 00-8 0v4h8z"></path></svg>`;
-                    timeTitle.className = "text-sm font-bold text-purple-800";
+                    timeBanner.className = "mb-6 rounded-xl shadow-sm border p-4 flex items-center transition-colors duration-300 bg-amber-50 border-amber-300";
+                    timeIcon.innerHTML = `<svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.092 2.019-.27 3.003m-4.5 5.093c-.4.075-.811.127-1.23.153a1 1 0 01-1.066-.991V14M16 11V7a4 4 0 00-8 0v4h8z"></path></svg>`;
+                    timeTitle.className = "text-sm font-bold text-amber-900";
                     timeTitle.textContent = "Mode Admin Override Aktif / 管理员覆盖模式";
-                    timeDesc.className = "text-xs mt-1 text-purple-700";
+                    timeDesc.className = "text-xs mt-1 text-amber-700";
                     timeDesc.textContent = "Form telah dibuka paksa mengabaikan jadwal waktu.";
                 } else {
-                    timeBanner.className = "mb-6 rounded-xl shadow-sm border p-4 flex items-center transition-colors duration-300 bg-green-50 border-green-200";
-                    timeIcon.innerHTML = `<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
-                    timeTitle.className = "text-sm font-bold text-green-800";
+                    timeBanner.className = "mb-6 rounded-xl shadow-sm border p-4 flex items-center transition-colors duration-300 bg-emerald-50 border-emerald-200";
+                    timeIcon.innerHTML = `<svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                    timeTitle.className = "text-sm font-bold text-emerald-800";
                     timeTitle.textContent = "Waktu Pemeriksaan Aktif / 检查时间已激活";
-                    timeDesc.className = "text-xs mt-1 text-green-700";
+                    timeDesc.className = "text-xs mt-1 text-emerald-700";
                     timeDesc.textContent = `Jadwal saat ini / 当前时间段: ${currentWindow.start} - ${currentWindow.end}`;
                 }
             } else {
@@ -427,9 +449,106 @@
             }
         }
 
+        // ==========================================
+        // RUNNING TEXT DARI FIREBASE
+        // ==========================================
+        function loadRunningText() {
+            const noticeRef = doc(db, 'artifacts', appId, 'public', 'data', 'pengaturan_web', NOTICE_DOC_ID);
+            onSnapshot(noticeRef, (docSnap) => {
+                const noticeTextEl = document.getElementById('notice-text');
+                if (docSnap.exists() && docSnap.data().text) {
+                    noticeTextEl.textContent = docSnap.data().text;
+                }
+            });
+        }
+
+        window.editRunningText = async function() {
+            if (!isAdminUnlocked) {
+                return Swal.fire('Akses Ditolak', 'Aktifkan mode admin terlebih dahulu (klik logo 5x) untuk mengubah pengumuman!', 'warning');
+            }
+
+            const currentText = document.getElementById('notice-text').textContent;
+
+            const { value: newText } = await Swal.fire({
+                title: 'Ubah Papan Pengumuman',
+                input: 'textarea',
+                inputLabel: 'Masukkan teks pengumuman baru:',
+                inputValue: currentText,
+                showCancelButton: true,
+                confirmButtonColor: '#1d4ed8',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Simpan Perubahan',
+                cancelButtonText: 'Batal'
+            });
+
+            if (newText !== undefined) {
+                try {
+                    const noticeRef = doc(db, 'artifacts', appId, 'public', 'data', 'pengaturan_web', NOTICE_DOC_ID);
+                    await setDoc(noticeRef, { text: newText }, { merge: true });
+                    
+                    Swal.fire({
+                        title: 'Berhasil!',
+                        text: 'Pengumuman berhasil diperbarui.',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } catch (error) {
+                    console.error("Gagal update pengumuman:", error);
+                    Swal.fire('Error', 'Gagal menyimpan pengumuman.', 'error');
+                }
+            }
+        };
+
+        // ==========================================
+        // FUNGSI KOMPRESI FOTO OTOMATIS
+        // ==========================================
+        function compressImage(file, maxWidth = 1024, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        const base64Data = dataUrl.split(',')[1];
+                        resolve({ base64: base64Data, dataUrl: dataUrl, mimeType: 'image/jpeg' });
+                    };
+                    img.onerror = (err) => reject(err);
+                };
+                reader.onerror = (err) => reject(err);
+            });
+        }
+
+        // Preview foto jika tersimpan dalam format Base64 lokal/cadangan
+        window.lihatFotoModal = function(dataUrl) {
+            Swal.fire({
+                imageUrl: dataUrl,
+                imageAlt: 'Bukti Foto Inspeksi',
+                width: 'auto',
+                showConfirmButton: true,
+                confirmButtonText: 'Tutup / 关闭',
+                confirmButtonColor: '#1d4ed8'
+            });
+        };
+
         async function init() {
             renderParameters();
-            
             checkTime();
             setInterval(checkTime, 1000);
 
@@ -443,6 +562,7 @@
                 statusEl.innerHTML = 'Terhubung<br><span class="text-[10px]">已连接</span>';
                 statusEl.className = "text-xs font-medium bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full border border-emerald-300 text-center leading-tight";
 
+                loadRunningText();
                 fetchData();
             } catch (error) {
                 console.error("Auth error", error);
@@ -452,17 +572,13 @@
 
         function fetchData() {
             if (!currentUser) return;
-            const path = collection(db, 'artifacts', appId, 'public', 'data', 'inspeksi_oli_kiln');
+            const path = collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
             
-            // onSnapshot memantau data secara real-time
             onSnapshot(path, (snapshot) => {
                 const fetchedData = [];
                 snapshot.forEach(doc => fetchedData.push({ id: doc.id, ...doc.data() }));
                 
-                // Simpan semua data
                 allRecordsData = fetchedData;
-                
-                // Render tabel berdasarkan tanggal yang dipilih di date-picker
                 filterDataByDate(datePicker.value);
             }, (error) => {
                 console.error("Firestore error:", error);
@@ -470,7 +586,6 @@
             });
         }
 
-        // Fungsi filter data berdasarkan tanggal terpilih
         function filterDataByDate(dateString) {
             if (!dateString) return;
 
@@ -488,38 +603,58 @@
         function renderTable() {
             if (filteredData.length === 0) {
                 const colSpan = isAdminUnlocked ? "6" : "5";
-                tableBody.innerHTML = `<tr><td colspan="${colSpan}" class="py-12 text-center text-sm text-slate-500 italic bg-slate-50/50">Belum ada catatan pemeriksaan untuk tanggal ini.<br>该日期暂无检查记录。</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="${colSpan}" class="py-12 text-center text-sm text-slate-500 italic bg-slate-50/50">Belum ada catatan inspeksi untuk tanggal ini.<br>该日期暂无检查记录。</td></tr>`;
                 return;
             }
 
             tableBody.innerHTML = filteredData.map(item => {
                 const time = new Date(item.waktu_submit).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                 
-                let badgesHtml = '<div class="flex flex-wrap gap-1 max-w-[320px]">';
+                let badgesHtml = '<div class="flex flex-wrap gap-1.5 max-w-[340px]">';
+                const renderedKeys = new Set();
+
                 PARAMETERS.forEach(p => {
-                    const status = item.parameter[p.id];
-                    const isNormal = status === 'Normal';
-                    const color = isNormal ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200 font-bold';
-                    const icon = isNormal ? '√' : '×';
-                    const shortLabel = p.label.split(' (')[0]; 
-                    badgesHtml += `<span title="${p.label}: ${status}" class="px-1.5 py-0.5 text-[10px] rounded border ${color}">${icon} ${shortLabel}</span>`;
+                    if (item.parameter && item.parameter[p.id] !== undefined) {
+                        renderedKeys.add(p.id);
+                        const status = item.parameter[p.id];
+                        const isNormal = status === 'Normal';
+                        const color = isNormal ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200 font-bold';
+                        const icon = isNormal ? '√' : '×';
+                        const shortLabel = p.label.split(' (')[0]; 
+                        badgesHtml += `<span title="${p.label}: ${status}" class="px-2 py-0.5 text-[11px] rounded border ${color}">${icon} ${shortLabel}</span>`;
+                    }
                 });
+
+                // Render parameter lama jika ada perbedaan ID di database sebelumnya
+                if (item.parameter) {
+                    Object.keys(item.parameter).forEach(key => {
+                        if (!renderedKeys.has(key)) {
+                            const status = item.parameter[key];
+                            const isNormal = status === 'Normal';
+                            const color = isNormal ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200 font-bold';
+                            const icon = isNormal ? '√' : '×';
+                            badgesHtml += `<span class="px-2 py-0.5 text-[11px] rounded border ${color}">${icon} ${escapeHtml(key)}</span>`;
+                        }
+                    });
+                }
                 badgesHtml += '</div>';
 
-                const fotoHtml = item.fotoUrl 
-                    ? `<a href="${item.fotoUrl}" target="_blank" class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-xs font-semibold bg-blue-50 px-2 py-1 rounded border border-blue-200 hover:bg-blue-100 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Lihat / 查看</a>` 
-                    : `<span class="text-slate-400 text-xs italic">Tidak ada / 无</span>`;
+                let fotoHtml = `<span class="text-slate-400 text-xs italic">Tidak ada / 无</span>`;
+                if (item.fotoUrl) {
+                    if (item.fotoUrl.startsWith('data:image')) {
+                        fotoHtml = `<button type="button" onclick="window.lihatFotoModal('${item.fotoUrl}')" class="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900 bg-blue-50 border-blue-200 hover:bg-blue-100 text-xs font-semibold px-2.5 py-1 rounded border transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Lihat / 查看</button>`;
+                    } else {
+                        fotoHtml = `<a href="${item.fotoUrl}" target="_blank" class="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900 bg-blue-50 border-blue-200 hover:bg-blue-100 text-xs font-semibold px-2.5 py-1 rounded border transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Lihat / 查看</a>`;
+                    }
+                }
 
-                // Render tombol edit dan hapus hanya jika mode admin aktif
                 const aksiBtnHtml = isAdminUnlocked 
                     ? `<td class="py-3 px-4 text-center">
                         <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="window.editData('${item.id}')" class="bg-indigo-500 hover:bg-indigo-600 text-white text-xs py-1 px-2 rounded flex items-center gap-1 transition-colors" title="Edit Parameter">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            <button onclick="window.editData('${item.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs py-1 px-2 rounded flex items-center gap-1 transition-colors" title="Edit Parameter">
                                 Edit
                             </button>
                             <button onclick="window.hapusData('${item.id}')" class="bg-red-500 hover:bg-red-600 text-white text-xs py-1 px-2 rounded flex items-center gap-1 transition-colors" title="Hapus Data">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                 Hapus
                             </button>
                         </div>
@@ -527,11 +662,11 @@
                     : ``;
 
                 return `
-                    <tr class="hover:bg-blue-50/30 transition-colors">
+                    <tr class="hover:bg-slate-50 transition-colors">
                         <td class="py-3 px-4 text-slate-800 font-medium">${time}</td>
                         <td class="py-3 px-4">
-                            <div class="text-blue-700 font-bold text-xs mb-0.5">${escapeHtml(item.area || '-')}</div>
-                            <div class="text-slate-800 font-semibold text-xs mb-0.5">${escapeHtml(item.tim)}</div>
+                            <div class="text-slate-800 font-bold text-xs mb-0.5">${escapeHtml(item.area || '-')}</div>
+                            <div class="text-slate-700 font-semibold text-xs mb-0.5">${escapeHtml(item.tim)}</div>
                             <div class="text-slate-500 text-xs">${escapeHtml(item.petugas)}</div>
                         </td>
                         <td class="py-3 px-4">${badgesHtml}</td>
@@ -551,21 +686,19 @@
         window.editData = async function(docId) {
             if (!isAdminUnlocked) return;
             
-            // Cari data berdasarkan ID
             const record = allRecordsData.find(d => d.id === docId);
             if (!record) return;
 
-            // Buat form HTML untuk SweetAlert
             let formHtml = '<div class="text-left space-y-3 mt-4">';
             PARAMETERS.forEach(p => {
-                const currentStatus = record.parameter[p.id] || 'Abnormal';
+                const currentStatus = (record.parameter && record.parameter[p.id]) || 'Normal';
                 const isNormal = currentStatus === 'Normal';
                 const paramName = p.label.split(' (')[0];
                 
                 formHtml += `
                     <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                         <span class="text-xs font-semibold text-slate-700">${paramName}</span>
-                        <select id="edit_${p.id}" class="text-xs border border-slate-300 rounded p-1.5 focus:ring-blue-500 outline-none cursor-pointer">
+                        <select id="edit_${p.id}" class="text-xs border border-slate-300 rounded p-1.5 outline-none cursor-pointer">
                             <option value="Normal" ${isNormal ? 'selected' : ''}>Normal</option>
                             <option value="Abnormal" ${!isNormal ? 'selected' : ''}>Abnormal</option>
                         </select>
@@ -578,8 +711,8 @@
                 title: 'Edit Status Parameter',
                 html: formHtml,
                 showCancelButton: true,
-                confirmButtonColor: '#2563eb', // blue-600
-                cancelButtonColor: '#64748b', // slate-500
+                confirmButtonColor: '#1d4ed8',
+                cancelButtonColor: '#94a3b8',
                 confirmButtonText: 'Simpan Perubahan',
                 cancelButtonText: 'Batal',
                 preConfirm: () => {
@@ -593,8 +726,7 @@
 
             if (formValues) {
                 try {
-                    // Update dokumen di Firestore
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspeksi_oli_kiln', docId);
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, docId);
                     await updateDoc(docRef, { parameter: formValues });
                     
                     Swal.fire({
@@ -622,15 +754,15 @@
                 text: "Data yang dihapus tidak bisa dikembalikan!",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#64748b',
                 confirmButtonText: 'Ya, Hapus!',
                 cancelButtonText: 'Batal'
             });
 
             if (result.isConfirmed) {
                 try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspeksi_oli_kiln', docId);
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, docId);
                     await deleteDoc(docRef);
                     Swal.fire({
                         title: 'Terhapus!', 
@@ -647,7 +779,7 @@
         };
 
         // ==========================================
-        // PROSES UPLOAD MENGGUNAKAN API PIHAK KETIGA (IMGBB)
+        // PROSES KOMPRESI, UPLOAD KE GOOGLE DRIVE & SIMPAN KE FIRESTORE
         // ==========================================
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -667,26 +799,51 @@
             submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Mengunggah Foto...`;
 
             try {
-                // Upload Foto ke ImgBB
                 let fotoUrl = "";
-                const formData = new FormData();
-                formData.append('image', file);
-                formData.append('name', 'Stasiun_Oli_' + document.getElementById('area').value + '_' + document.getElementById('shift').value);
+                const compressed = await compressImage(file, 1024, 0.72);
 
-                const imgbbResponse = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
-                    method: 'POST',
-                    body: formData
+                const now = new Date();
+                const tglFolder = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                const jamFile = `${String(now.getHours()).padStart(2, '0')}-${String(now.getMinutes()).padStart(2, '0')}-${String(now.getSeconds()).padStart(2, '0')}`;
+                const areaVal = document.getElementById('area').value.replace(/\s+/g, '_');
+                const shiftVal = document.getElementById('shift').value.replace(/\s+/g, '_');
+
+                const payloadDrive = JSON.stringify({
+                    tanggal: tglFolder,
+                    fileName: `${FILE_PREFIX}_${areaVal}_${shiftVal}_${jamFile}.jpg`,
+                    mimeType: compressed.mimeType,
+                    base64: compressed.base64
                 });
-                
-                const imgbbResult = await imgbbResponse.json();
-                
-                if (imgbbResult.success) {
-                    fotoUrl = imgbbResult.data.url; 
-                } else {
-                    throw new Error("Gagal mengunggah ke server gambar.");
+
+                try {
+                    const driveResponse = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: payloadDrive
+                    });
+
+                    const driveResult = await driveResponse.json();
+                    if (driveResult.status === 'success' && driveResult.url) {
+                        fotoUrl = driveResult.url;
+                    } else {
+                        throw new Error(driveResult.message || "Respon Drive tidak valid");
+                    }
+                } catch (driveErr) {
+                    console.warn("CORS/Redirect Drive terhambat, mencoba kirim mode no-cors + cadangan lokal:", driveErr);
+                    // Tetap kirim request ke Google Drive agar file masuk ke folder PC
+                    fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: payloadDrive
+                    }).catch(() => {});
+
+                    // Simpan versi thumbnail terkompresi (~60KB) ke Firestore agar foto tetap bisa dilihat di tabel
+                    const thumb = await compressImage(file, 640, 0.58);
+                    fotoUrl = thumb.dataUrl;
                 }
 
-                // Simpan Data Teks ke Firebase Firestore
                 submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Menyimpan Data...`;
 
                 const payload = {
@@ -705,12 +862,12 @@
                     payload.parameter[p.id] = selected ? selected.value : 'Abnormal';
                 });
 
-                const path = collection(db, 'artifacts', appId, 'public', 'data', 'inspeksi_oli_kiln');
+                const path = collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
                 await addDoc(path, payload);
                 
                 Swal.fire({
                     title: 'Berhasil / 成功!',
-                    text: 'Catatan & foto berhasil disimpan.',
+                    text: 'Catatan inspeksi & foto berhasil disimpan.',
                     icon: 'success',
                     timer: 2000,
                     showConfirmButton: false
@@ -720,7 +877,6 @@
                 fotoInput.value = '';
                 PARAMETERS.forEach(p => document.getElementById(`${p.id}_normal`).checked = true);
                 
-                // Kembalikan kalender ke hari ini agar petugas melihat datanya masuk
                 const today = new Date();
                 const yyyy = today.getFullYear();
                 const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -730,7 +886,7 @@
 
             } catch (error) {
                 console.error("Save error:", error);
-                Swal.fire('Gagal / 失败', 'Gagal menyimpan. Pastikan koneksi internet stabil.', 'error');
+                Swal.fire('Gagal / 失败', 'Gagal menyimpan data. Pastikan koneksi internet stabil.', 'error');
             } finally {
                 checkTime(); 
                 if(submitBtn.disabled === false) { 
@@ -739,7 +895,6 @@
             }
         });
 
-        // Tombol Export akan mengunduh data berdasarkan tanggal yang sedang tampil di tabel
         exportBtn.addEventListener('click', () => {
             if (filteredData.length === 0) {
                 return Swal.fire('Info', 'Tidak ada data untuk tanggal ini. / 无数据可导出', 'info');
@@ -748,19 +903,19 @@
         });
 
         function generateAndDownloadCSV(dataArray, dateLabel) {
-            let csv = 'Waktu(时间),Area(区域),Tim(班组),Petugas(人员),';
+            let csv = 'Waktu(时间),Area(区域),Tim(班组),Inspektur(巡检人),';
             PARAMETERS.forEach(p => csv += `"${p.label}",`);
             csv += 'Link Foto(照片链接),Keterangan(备注)\n';
 
             dataArray.forEach(item => {
                 const t = new Date(item.waktu_submit).toLocaleTimeString('id-ID');
                 const safeKet = item.keterangan ? item.keterangan.replace(/"/g, '""').replace(/\n/g, ' ') : '';
-                const linkFoto = item.fotoUrl ? item.fotoUrl : 'Tidak Ada';
+                const linkFoto = item.fotoUrl ? (item.fotoUrl.startsWith('data:image') ? 'Tersimpan di Google Drive / Lokal' : item.fotoUrl) : 'Tidak Ada';
                 const areaStr = item.area ? item.area : '-';
                 
                 let row = `"${t}","${areaStr}","${item.tim}","${item.petugas}",`;
                 PARAMETERS.forEach(p => {
-                    row += `"${item.parameter[p.id]}",`;
+                    row += `"${(item.parameter && item.parameter[p.id]) || '-'}",`;
                 });
                 row += `"${linkFoto}","${safeKet}"\n`;
                 csv += row;
@@ -770,7 +925,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', `Arsip_Inspeksi_Oli_Kiln_${dateLabel}.csv`);
+            link.setAttribute('download', `Arsip_${FILE_PREFIX}_${dateLabel}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
