@@ -464,7 +464,7 @@
 
         window.editRunningText = async function() {
             if (!isAdminUnlocked) {
-                return Swal.fire('Akses Ditolak', 'Aktifkan mode admin terlebih dahulu (klik logo 5x) untuk mengubah pengumuman!', 'warning');
+                return Swal.fire('Akses Ditolak', 'Aktifkan mode admin terlebih dahulu untuk mengubah pengumuman!', 'warning');
             }
 
             const currentText = document.getElementById('notice-text').textContent;
